@@ -98,6 +98,7 @@ interface NavbarProps {
 }
 
 const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onOpenProfile }) => {
+  const location = useLocation();
   const [showNotif, setShowNotif] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { notifications } = useStore();
