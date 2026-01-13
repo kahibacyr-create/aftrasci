@@ -85,7 +85,7 @@ export default function ClientsPage({ user }: { user: User }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
         {filteredClients.map(c => (
           <div key={c.id} className="group bg-white p-8 rounded-[3rem] border border-slate-50 shadow-[0_10px_40px_rgba(0,0,0,0.02)] hover:shadow-[0_25px_60px_rgba(0,0,0,0.1)] hover:-translate-y-2 transition-all duration-500 relative flex flex-col overflow-hidden">
             <div className="flex justify-between items-start mb-8">
@@ -172,7 +172,7 @@ export default function ClientsPage({ user }: { user: User }) {
             </div>
 
             <form onSubmit={handleCreateSale} className="space-y-6">
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-xs font-black text-slate-500 uppercase tracking-widest ml-1">Chiffre d'Affaires (CA)</label>
                   <input 
@@ -249,7 +249,7 @@ export default function ClientsPage({ user }: { user: User }) {
             <h2 className="text-3xl font-black text-slate-900 mb-10 tracking-tight leading-none">Dossier Client Permanent</h2>
             
             <div className="space-y-10">
-              <div className="grid grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                 <div className="space-y-1">
                   <label className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] block">Nom Complet</label>
                   <p className="font-black text-slate-900 text-xl">{detailsModal.firstName} {detailsModal.lastName}</p>

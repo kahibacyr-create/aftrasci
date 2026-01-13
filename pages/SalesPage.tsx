@@ -64,7 +64,7 @@ export default function SalesPage({ user }: { user: User }) {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 mb-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
               <div className="bg-slate-50/50 p-5 rounded-[2rem] border border-slate-50">
                 <p className="text-slate-400 uppercase text-[9px] font-black tracking-[0.2em] mb-2">CA Brut</p>
                 <p className="font-black text-slate-900 text-lg leading-none">{s.CA.toLocaleString('fr-FR')}<span className="text-[10px] ml-1 opacity-50">XOF</span></p>

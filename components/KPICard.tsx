@@ -83,9 +83,9 @@ const KPICard: React.FC<KPICardProps> = ({ title, value, icon: Icon, color, to }
   const style = themeMap[color] || themeMap.indigo;
 
   return (
-    <button 
+    <button
       onClick={() => navigate(to)}
-      className={`group relative p-8 bg-white rounded-[2.5rem] border border-slate-100 ${style.border} shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.06)] transition-all duration-500 text-left w-full overflow-hidden flex flex-col`}
+      className={`group relative p-6 sm:p-8 bg-white rounded-[2.5rem] border border-slate-100 ${style.border} shadow-[0_4px_20px_rgba(0,0,0,0.02)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.06)] transition-all duration-500 text-left w-full overflow-hidden flex flex-col`}
     >
       {/* Background Aura */}
       <div className={`absolute -right-12 -top-12 w-48 h-48 rounded-full ${style.bg} blur-3xl group-hover:scale-150 transition-transform duration-1000`}></div>

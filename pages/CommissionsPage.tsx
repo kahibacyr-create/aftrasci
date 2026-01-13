@@ -73,7 +73,7 @@ export default function CommissionsPage({ user }: { user: User }) {
       </div>
 
       {/* Status Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-3 bg-white p-2 rounded-[2rem] shadow-sm border border-slate-100 w-fit">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-3 bg-white p-2 rounded-[2rem] shadow-sm border border-slate-100 w-fit">
         <button 
           onClick={() => setStatusFilter('all')}
           className={`px-6 py-3 rounded-2xl text-xs font-black uppercase tracking-widest transition-all ${statusFilter === 'all' ? 'bg-slate-900 text-white shadow-lg shadow-slate-200' : 'text-slate-400 hover:bg-slate-50'}`}

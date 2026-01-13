@@ -60,7 +60,7 @@ export default function Dashboard({ user }: { user: User }) {
     <div className="space-y-12 fade-in">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
         <div className="space-y-2">
-          <h2 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             Bonjour, <span className="shimmer-text">{user.firstName}</span> <span className="animate-wave">👋</span>
           </h2>
           <p className="text-slate-500 font-medium text-lg tracking-wide opacity-80 flex items-center gap-2">

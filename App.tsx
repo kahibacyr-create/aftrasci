@@ -101,14 +101,14 @@ const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onOpenProfile }) => {
   const { notifications } = useStore();
 
   return (
-    <nav className="sticky top-0 z-40 bg-white/70 backdrop-blur-lg border-b border-slate-200/60 px-6 py-3 flex justify-between items-center">
-      <div className="flex items-center gap-3">
+    <nav className="sticky top-0 z-40 bg-white/70 backdrop-blur-lg border-b border-slate-200/60 px-4 sm:px-6 py-3 flex justify-between items-center">
+      <div className="flex items-center gap-2 sm:gap-3">
         <Logo size="sm" />
-        <h1 className="text-xl font-black bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-indigo-600 tracking-tight">Aftras CRM</h1>
+        <h1 className="text-lg sm:text-xl font-black bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-indigo-600 tracking-tight">Aftras CRM</h1>
         {user.role === 'superviseur' && (
-          <div className="ml-4 flex items-center gap-2 px-3 py-1 bg-amber-50 border border-amber-100 rounded-full">
+          <div className="ml-2 sm:ml-4 flex items-center gap-2 px-2 sm:px-3 py-1 bg-amber-50 border border-amber-100 rounded-full">
             <Eye size={12} className="text-amber-600" />
-            <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest">Mode Supervision</span>
+            <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest hidden sm:inline">Mode Supervision</span>
           </div>
         )}
       </div>
