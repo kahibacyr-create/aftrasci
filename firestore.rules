@@ -1,0 +1,68 @@
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // --- FONCTIONS DE RÉFÉRENCE ---
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isActive() {
+      return isAuthenticated() && getUserData().status == 'actif';
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && getUserData().role == 'admin';
+    }
+
+    // --- RÈGLES PAR COLLECTION ---
+
+    // La Whitelist (members) : Seul l'admin peut la voir et la modifier
+    match /members/{email} {
+      allow read, write: if isAdmin();
+    }
+
+    // Les profils utilisateurs (users)
+    match /users/{uid} {
+      // Tout le monde connecté peut lire les profils pour l'annuaire/les noms
+      allow read: if isAuthenticated();
+      // Seul l'admin peut modifier un statut ou un rôle
+      allow write: if isAdmin();
+      // Un utilisateur peut créer son propre profil lors de sa première connexion 
+      // si son email est déjà dans la whitelist (vérifié côté client mais verrouillé ici par le rôle admin pour les modifs)
+      allow create: if isAuthenticated() && request.auth.uid == uid;
+    }
+
+    // Données métier : Accessibles uniquement si le compte est ACTIF
+    match /prospects/{prospectId} {
+      allow read, write: if isActive();
+    }
+
+    match /clients/{clientId} {
+      allow read, write: if isActive();
+    }
+
+    match /sales/{saleId} {
+      allow read, write: if isActive();
+    }
+
+    match /commissions/{commissionId} {
+      allow read: if isActive();
+      allow write: if isAdmin(); // Seul l'admin valide les paiements
+    }
+
+    match /remoteForms/{formId} {
+      // Les formulaires distants peuvent être créés sans auth (public)
+      allow create: if true; 
+      // Mais lus/gérés uniquement par les membres actifs
+      allow read, write: if isActive();
+    }
+  }
+}

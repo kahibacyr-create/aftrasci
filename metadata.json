@@ -1,0 +1,5 @@
+{
+  "name": "Aftras CRM - Sales Management",
+  "description": "Système de gestion commerciale Aftras CRM pour Africa Trading Solutions. PWA haute performance avec accès basé sur les rôles pour Agents, Admins et Superviseurs.",
+  "requestFramePermissions": []
+}
