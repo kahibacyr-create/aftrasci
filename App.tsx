@@ -15,15 +15,16 @@ import RemoteFormPage from './pages/RemoteFormPage';
 import PublicForm from './pages/PublicForm';
 import SettingsPage from './pages/SettingsPage';
 import Logo from './components/Logo';
-import { 
-  LayoutDashboard, 
-  Users, 
-  UserPlus, 
-  BadgeDollarSign, 
-  Bell, 
-  UserCircle, 
-  LogOut, 
-  X, 
+import {
+  LayoutDashboard,
+  Users,
+  UserPlus,
+  BadgeDollarSign,
+  Bell,
+  UserCircle,
+  LogOut,
+  X,
+  Menu,
   LucideIcon,
   ShoppingBag,
   HandCoins,
@@ -98,20 +99,110 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onOpenProfile }) => {
   const [showNotif, setShowNotif] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { notifications } = useStore();
 
   return (
-    <nav className="sticky top-0 z-40 bg-white/70 backdrop-blur-lg border-b border-slate-200/60 px-4 sm:px-6 py-3 flex justify-between items-center">
-      <div className="flex items-center gap-2 sm:gap-3">
-        <Logo size="sm" />
-        <h1 className="text-lg sm:text-xl font-black bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-indigo-600 tracking-tight">Aftras CRM</h1>
-        {user.role === 'superviseur' && (
-          <div className="ml-2 sm:ml-4 flex items-center gap-2 px-2 sm:px-3 py-1 bg-amber-50 border border-amber-100 rounded-full">
-            <Eye size={12} className="text-amber-600" />
-            <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest hidden sm:inline">Mode Supervision</span>
+    <>
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div
+          className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 md:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Mobile Sidebar */}
+      <div className={`fixed top-0 left-0 h-full w-64 bg-slate-950 border-r border-slate-900 z-50 transform transition-transform duration-300 md:hidden ${
+        isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+      }`}>
+        <div className="flex items-center justify-between p-4 border-b border-slate-800">
+          <div className="flex items-center gap-3">
+            <Logo size="sm" />
+            <span className="text-white font-black text-lg">Menu</span>
           </div>
-        )}
+          <button
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="p-2 text-slate-400 hover:text-white transition-colors"
+          >
+            <X size={24} />
+          </button>
+        </div>
+
+        <div className="p-4 space-y-2">
+          <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-4">Menu Principal</p>
+          {[
+            { to: '/', icon: LayoutDashboard, label: 'Tableau de bord' },
+            ...(user.role === 'admin' ? [
+              { to: '/clients', icon: Users, label: 'Clients' },
+              { to: '/validation', icon: ClipboardCheck, label: 'Validation' },
+              { to: '/sales', icon: ShoppingBag, label: 'Historique Ventes' },
+              { to: '/commissions', icon: HandCoins, label: 'Commissions' },
+              { to: '/agents', icon: UserPlus, label: 'Membres' },
+              { to: '/settings', icon: Palette, label: 'Paramètres' },
+            ] : user.role === 'agent' ? [
+              { to: '/prospects', icon: UserPlus, label: 'Prospects' },
+              { to: '/formulaire-distant', icon: Globe, label: 'Leads Distants' },
+              { to: '/clients', icon: Users, label: 'Clients' },
+              { to: '/sales', icon: ShoppingBag, label: 'Mes Ventes' },
+              { to: '/commissions', icon: HandCoins, label: 'Mes Commissions' },
+            ] : [
+              { to: '/clients', icon: Users, label: 'Vue Clients' },
+              { to: '/validation', icon: ClipboardCheck, label: 'Vue Validation' },
+              { to: '/sales', icon: ShoppingBag, label: 'Registre Ventes' },
+              { to: '/commissions', icon: HandCoins, label: 'Suivi Commissions' },
+              { to: '/agents', icon: UserPlus, label: 'Membres' },
+            ])
+          ].map(link => (
+            <Link
+              key={link.to}
+              to={link.to}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
+                location.pathname === link.to
+                  ? 'bg-orange-600 text-white shadow-lg shadow-orange-900/40'
+                  : 'text-slate-400 hover:bg-slate-800/50 hover:text-white'
+              }`}
+            >
+              <link.icon size={20} />
+              <span className="font-medium">{link.label}</span>
+            </Link>
+          ))}
+
+          <div className="pt-8 border-t border-slate-800 mt-8">
+            <button
+              onClick={() => {
+                onLogout();
+                setIsMobileMenuOpen(false);
+              }}
+              className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-slate-400 hover:text-red-400 hover:bg-red-400/10 transition-all font-bold"
+            >
+              <LogOut size={20} />
+              <span>Déconnexion</span>
+            </button>
+          </div>
+        </div>
       </div>
+
+      <nav className="sticky top-0 z-40 bg-white/70 backdrop-blur-lg border-b border-slate-200/60 px-4 sm:px-6 py-3 flex justify-between items-center">
+        <div className="flex items-center gap-2 sm:gap-3">
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="md:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+          >
+            <Menu size={24} />
+          </button>
+
+          <Logo size="sm" />
+          <h1 className="text-lg sm:text-xl font-black bg-clip-text text-transparent bg-gradient-to-r from-orange-600 to-indigo-600 tracking-tight">Aftras CRM</h1>
+          {user.role === 'superviseur' && (
+            <div className="ml-2 sm:ml-4 flex items-center gap-2 px-2 sm:px-3 py-1 bg-amber-50 border border-amber-100 rounded-full">
+              <Eye size={12} className="text-amber-600" />
+              <span className="text-[10px] font-black text-amber-600 uppercase tracking-widest hidden sm:inline">Mode Supervision</span>
+            </div>
+          )}
+        </div>
 
       <div className="flex items-center gap-4">
         <div className="relative">
@@ -161,6 +252,7 @@ const Navbar: React.FC<NavbarProps> = ({ user, onLogout, onOpenProfile }) => {
         </div>
       </div>
     </nav>
+    </>
   );
 };
 
